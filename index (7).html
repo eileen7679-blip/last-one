@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>華語教學備課工具</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffefb0;
+    --navy: #1d2a55;
+    --sky: #a3d3f7;
+    --mint: #aee6cc;
+    --lime: #d5ee98;
+    --teal: #a1e2dd;
+    --coral: #ffb3a5;
+    --lilac: #cfbff7;
+    --pink: #f6b8d8;
+    --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    background-image: radial-gradient(rgba(29,42,85,.08) 2px, transparent 2px);
+    background-size: 28px 28px;
+    color: var(--navy);
+    font-family: var(--sans);
+    line-height: 1.5;
+    min-height: 100vh;
+    padding: 56px 24px 56px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+
+  /* ---- Hero ---- */
+  header { text-align: center; padding: 12px 12px 8px; }
+  h1 {
+    font-weight: 900;
+    font-size: clamp(34px, 7vw, 62px);
+    letter-spacing: .08em;
+    line-height: 1.2;
+  }
+  header p { margin-top: 12px; font-size: 17px; font-weight: 500; opacity: .75; }
+  .hero-meta {
+    display: inline-flex; flex-wrap: wrap; justify-content: center;
+    gap: 10px; margin-top: 20px;
+  }
+  .hero-meta span {
+    font-size: 14px; font-weight: 700;
+    padding: 5px 16px; border: 2.5px solid var(--navy); border-radius: 99px;
+    background: #fff; box-shadow: 3px 3px 0 var(--navy);
+  }
+
+  /* ---- Stage navigation strip ---- */
+  .stage-nav {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+    gap: 10px; margin-top: 30px;
+  }
+  .stage-nav a {
+    display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+    font-size: 14.5px; font-weight: 700; letter-spacing: .04em;
+    padding: 8px 16px; border: 2.5px solid var(--navy); border-radius: 99px;
+    background: #fff; color: inherit; text-decoration: none;
+    box-shadow: 4px 4px 0 var(--navy);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .stage-nav a:hover, .stage-nav a:focus-visible {
+    transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--navy);
+  }
+  .stage-nav a:focus-visible { outline: 3px dashed var(--navy); outline-offset: 4px; }
+  .stage-nav .num {
+    display: inline-grid; place-items: center; width: 22px; height: 22px; flex: none;
+    border-radius: 50%; background: var(--navy); color: #fff;
+    font-family: var(--serif); font-size: 12px; font-weight: 900;
+  }
+  .stage-nav .sep { font-weight: 900; opacity: .45; font-size: 16px; }
+
+  /* ---- Stage section ---- */
+  section { margin-top: 40px; scroll-margin-top: 24px; }
+  .stage-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .stage-head h2 { font-size: 20px; font-weight: 900; letter-spacing: .12em; white-space: nowrap; }
+  .stage-head .rule { flex: 1; border-top: 3px dashed rgba(29,42,85,.35); }
+  .stage-head .count {
+    font-size: 13px; font-weight: 700; white-space: nowrap;
+    padding: 2px 12px; border: 2px solid var(--navy); border-radius: 99px;
+    background: rgba(255,255,255,.6);
+  }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .cards.pair { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+  a.card {
+    display: flex; flex-direction: column; gap: 14px;
+    padding: 22px;
+    border: 3px solid var(--navy); border-radius: 24px;
+    box-shadow: 6px 6px 0 var(--navy);
+    color: inherit; text-decoration: none; background: var(--card, #fff);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  a.card:hover, a.card:focus-visible {
+    transform: translate(4px, 4px);
+    box-shadow: 2px 2px 0 var(--navy);
+    outline: none;
+  }
+  a.card:focus-visible { outline: 3px dashed var(--navy); outline-offset: 5px; }
+
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .char {
+    width: 56px; height: 56px; flex: none;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--navy);
+    display: grid; place-items: center;
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 28px;
+  }
+  .go {
+    width: 40px; height: 40px; flex: none;
+    border-radius: 50%;
+    background: var(--navy);
+    display: grid; place-items: center;
+    transition: transform .2s ease;
+  }
+  .go svg { width: 17px; height: 17px; stroke: #fff; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  a.card:hover .go, a.card:focus-visible .go { transform: rotate(-45deg); }
+
+  .name { display: block; font-size: 20px; font-weight: 900; line-height: 1.35; }
+  .desc { display: block; font-size: 14.5px; font-weight: 500; opacity: .78; margin-top: 4px; }
+  .cta {
+    margin-top: auto; padding-top: 10px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13.5px; font-weight: 700; letter-spacing: .1em; opacity: .8;
+  }
+  .no {
+    font-family: var(--serif); font-size: 12px; font-weight: 900; letter-spacing: .06em;
+    padding: 2px 9px; border: 2px solid var(--navy); border-radius: 99px;
+    background: rgba(255,255,255,.85); opacity: 1;
+  }
+
+  /* single-card row: horizontal, spans the section */
+  .cards.single { grid-template-columns: 1fr; }
+  .cards.single a.card {
+    display: grid; align-items: center; gap: 20px; padding: 22px 26px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "char body go";
+  }
+  .cards.single .char { grid-area: char; }
+  .cards.single .card-body { grid-area: body; min-width: 0; }
+  .cards.single .go { grid-area: go; width: 44px; height: 44px; }
+  .cards.single .cta { margin-top: 6px; padding-top: 0; }
+
+  .c1 { --card: var(--sky); }
+  .c2 { --card: var(--mint); }
+  .c3 { --card: var(--lime); }
+  .c4 { --card: var(--teal); }
+  .c5 { --card: var(--coral); }
+  .c6 { --card: var(--lilac); }
+  .c7 { --card: var(--pink); }
+
+  footer {
+    text-align: center; margin-top: 52px;
+    display: flex; flex-direction: column; align-items: center; gap: 14px;
+  }
+  .back-top {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+    font-size: 14px; font-weight: 700; letter-spacing: .08em;
+    padding: 8px 18px; border: 2.5px solid var(--navy); border-radius: 99px;
+    background: #fff; color: inherit; text-decoration: none;
+    box-shadow: 3px 3px 0 var(--navy);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .back-top:hover, .back-top:focus-visible { transform: translate(3px,3px); box-shadow: 0 0 0 var(--navy); }
+  .credit { font-size: 14px; font-weight: 500; opacity: .6; }
+
+  @media (max-width: 640px) {
+    body { padding: 40px 16px 40px; }
+    .cards { grid-template-columns: 1fr; gap: 16px; }
+    .cards.single a.card {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-areas: "char . go" "body body body";
+      gap: 12px 14px;
+    }
+    .stage-head h2 { font-size: 17px; }
+    section { margin-top: 30px; }
+    .stage-nav { gap: 8px; }
+    .stage-nav .sep { display: none; }
+    .stage-nav a { font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    a.card, .go, .stage-nav a, .back-top { transition: none; }
+  }
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+  <header>
+    <h1>華語教學備課工具</h1>
+    <p>從教材準備到課堂活動，七項工具一次備齊。</p>
+    <div class="hero-meta">
+      <span>四大教學階段</span>
+      <span>7 項備課工具</span>
+      <span>即點即用</span>
+    </div>
+    <nav class="stage-nav" aria-label="教學階段快速導覽">
+      <a href="#stage-1"><span class="num" aria-hidden="true">一</span>教材準備</a>
+      <span class="sep" aria-hidden="true">&rarr;</span>
+      <a href="#stage-2"><span class="num" aria-hidden="true">二</span>教學內容規劃</a>
+      <span class="sep" aria-hidden="true">&rarr;</span>
+      <a href="#stage-3"><span class="num" aria-hidden="true">三</span>學習者偏誤分析</a>
+      <span class="sep" aria-hidden="true">&rarr;</span>
+      <a href="#stage-4"><span class="num" aria-hidden="true">四</span>課堂活動設計</a>
+    </nav>
+  </header>
+
+  <section id="stage-1" aria-labelledby="s1">
+    <div class="stage-head"><h2 id="s1">教材準備</h2><span class="rule"></span><span class="count">1 項工具</span></div>
+    <div class="cards single">
+      <a class="card c1" href="https://eileen7679-blip.github.io/15/">
+        <span class="char" aria-hidden="true">比</span>
+        <span class="card-body">
+          <span class="name">教材比對資料庫</span>
+          <span class="desc">對照各套教材的生詞與語法安排</span>
+          <span class="cta"><span class="no">01</span>前往工具 &rarr;</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section id="stage-2" aria-labelledby="s2">
+    <div class="stage-head"><h2 id="s2">教學內容規劃</h2><span class="rule"></span><span class="count">3 項工具</span></div>
+    <div class="cards">
+      <a class="card c2" href="https://eileen7679-blip.github.io/-12/">
+        <span class="card-top"><span class="char" aria-hidden="true">詞</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <span>
+          <span class="name">生詞簡報製作提示詞生成器</span>
+          <span class="desc">一鍵產生生詞簡報的 AI 提示詞</span>
+          <span class="cta"><span class="no">02</span>前往工具 &rarr;</span>
+        </span>
+      </a>
+      <a class="card c3" href="https://eileen7679-blip.github.io/13/">
+        <span class="card-top"><span class="char" aria-hidden="true">法</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <span>
+          <span class="name">語法點簡報製作提示詞生成器</span>
+          <span class="desc">一鍵產生語法點簡報的 AI 提示詞</span>
+          <span class="cta"><span class="no">03</span>前往工具 &rarr;</span>
+        </span>
+      </a>
+      <a class="card c4" href="https://eileen7679-blip.github.io/14/">
+        <span class="card-top"><span class="char" aria-hidden="true">圖</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <span>
+          <span class="name">生詞示意表徵圖／影片生成器</span>
+          <span class="desc">用圖像與影片讓生詞一看就懂</span>
+          <span class="cta"><span class="no">04</span>前往工具 &rarr;</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <section id="stage-3" aria-labelledby="s3">
+    <div class="stage-head"><h2 id="s3">學習者偏誤分析</h2><span class="rule"></span><span class="count">1 項工具</span></div>
+    <div class="cards single">
+      <a class="card c5" href="https://eileen7679-blip.github.io/17/">
+        <span class="char" aria-hidden="true">錯</span>
+        <span class="card-body">
+          <span class="name">學生錯誤分析工具</span>
+          <span class="desc">整理學生的偏誤並找出原因</span>
+          <span class="cta"><span class="no">05</span>前往工具 &rarr;</span>
+        </span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section id="stage-4" aria-labelledby="s4">
+    <div class="stage-head"><h2 id="s4">課堂活動設計</h2><span class="rule"></span><span class="count">2 項工具</span></div>
+    <div class="cards pair">
+      <a class="card c6" href="https://eileen7679-blip.github.io/16/">
+        <span class="card-top"><span class="char" aria-hidden="true">差</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <span>
+          <span class="name">Information Gap 資訊差工作單生成器</span>
+          <span class="desc">製作雙人互動所需的工作單</span>
+          <span class="cta"><span class="no">06</span>前往工具 &rarr;</span>
+        </span>
+      </a>
+      <a class="card c7" href="https://eileen7679-blip.github.io/18/">
+        <span class="card-top"><span class="char" aria-hidden="true">戲</span><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
+        <span>
+          <span class="name">課堂遊戲設計器</span>
+          <span class="desc">依教學目標設計課堂遊戲</span>
+          <span class="cta"><span class="no">07</span>前往工具 &rarr;</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <a class="back-top" href="#top">回到頂端 &uarr;</a>
+    <span class="credit">華語教學輔助工具整合平台</span>
+  </footer>
+</div>
+</body>
+</html>
